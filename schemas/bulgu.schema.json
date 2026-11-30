@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bulgu.schema.json",
+  "title": "Bulgu",
+  "description": "Ajan takımının ürettiği tek bir bulgu. Her bulgu artifacts/bulgular/<id>.json olarak saklanır.",
+  "type": "object",
+  "required": ["id", "ajan", "tur", "iddia", "kapsam", "metrikler", "kanit", "seviye", "uretim"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^BLG-(KS|PR|KD|IA|KA|VC|KM|SP|RP)-[0-9]{4}$"
+    },
+    "ajan": {
+      "type": "string",
+      "enum": ["kasif", "profilci", "kalite-denetcisi", "iliski-avcisi", "korelasyon-analisti", "varlik-cozumleyici", "kod-muhendisi", "supheci"]
+    },
+    "tur": {
+      "type": "string",
+      "enum": [
+        "anahtar", "bilesik_anahtar", "fk", "fd", "gomulu_anahtar", "kopru_tablo",
+        "korelasyon", "turetilmis_kolon", "zamansal_onculuk", "kosullu_iliski",
+        "varlik_eslesmesi", "varlik_kumesi_anomalisi", "paylasilan_oznitelik_merkezi", "topluluk",
+        "kalite_sorunu", "diger"
+      ]
+    },
+    "iddia": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Tek cümlelik, test edilebilir iddia. Nedensel fiil içermez."
+    },
+    "kapsam": {
+      "type": "object",
+      "required": ["tablolar", "kolonlar"],
+      "properties": {
+        "tablolar": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "kolonlar": {"type": "array", "items": {"type": "string", "description": "tablo.kolon biçiminde"}},
+        "katman": {"type": "string", "enum": ["staging", "clean", "karma"]},
+        "filtre": {"type": "string", "description": "Uygulanan WHERE koşulu veya segment, yoksa boş"}
+      }
+    },
+    "metrikler": {
+      "type": "object",
+      "description": "Türe özgü metrikler. Örn. fk: kapsama, yetim_satir, kardinalite; korelasyon: olcu, deger, n, q_degeri",
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "hesap_kaynagi": {"type": "string", "enum": ["tam_veri", "orneklem", "sketch"]},
+        "orneklem": {
+          "type": "object",
+          "properties": {
+            "yontem": {"type": "string"},
+            "boyut": {"type": "integer"},
+            "tohum": {"type": "integer"}
+          }
+        }
+      },
+      "required": ["hesap_kaynagi"],
+      "additionalProperties": true
+    },
+    "kanit": {
+      "type": "object",
+      "required": ["script_id", "sorgu_yolu"],
+      "properties": {
+        "script_id": {"type": "string"},
+        "sorgu_yolu": {"type": "string", "description": "kod/scripts/... altındaki betik"},
+        "ornekler": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "PII maskeli örnek kayıtlar",
+          "items": {"type": "object"}
+        },
+        "normalizasyon": {"type": "string", "description": "Eşleşme için uygulanan dönüşüm, yoksa boş"},
+        "skor": {"type": "number"}
+      }
+    },
+    "seviye": {
+      "type": "string",
+      "enum": ["H", "S", "D", "O", "K", "R"]
+    },
+    "kod_inceleme": {
+      "type": "object",
+      "properties": {
+        "karar": {"type": "string", "enum": ["ONAY", "DUZELT", "RED", "BEKLIYOR"]},
+        "dosya": {"type": "string"}
+      }
+    },
+    "dogrulama": {
+      "type": "object",
+      "properties": {
+        "karar": {"type": "string", "enum": ["ONAY", "KOSULLU", "RED", "BEKLIYOR"]},
+        "kosul": {"type": "string"},
+        "guven": {"type": "string", "enum": ["yuksek", "orta", "dusuk"]},
+        "dosya": {"type": "string"}
+      }
+    },
+    "bayraklar": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "sayac_cakismasi_suphesi", "normalizasyon_gerekti", "karistirici_suphesi",
+          "aykiri_deger_bagimli", "yer_tutucu_etkisi", "pii_iceriyor", "orneklem_tabanli",
+          "inceleme_gerekli"
+        ]
+      }
+    },
+    "iliskili_bulgular": {"type": "array", "items": {"type": "string"}},
+    "notlar": {"type": "array", "items": {"type": "string"}},
+    "uretim": {
+      "type": "object",
+      "required": ["zaman", "gorev_id"],
+      "properties": {
+        "zaman": {"type": "string", "format": "date-time"},
+        "gorev_id": {"type": "string"},
+        "girdi_hashleri": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "seviye_gecmisi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seviye", "zaman", "kim"],
+        "properties": {
+          "seviye": {"type": "string", "enum": ["H", "S", "D", "O", "K", "R"]},
+          "zaman": {"type": "string", "format": "date-time"},
+          "kim": {"type": "string"},
+          "gerekce": {"type": "string"}
+        }
+      }
+    }
+  }
+}

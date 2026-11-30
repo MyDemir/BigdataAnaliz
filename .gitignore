@@ -1,0 +1,9 @@
+# Analiz çalışma alanı — veri ve çıktılar repoya girmez (depo herkese açık)
+workspace/
+*.parquet
+*.duckdb
+*.duckdb.wal
+.env
+__pycache__/
+node_modules/
+.DS_Store

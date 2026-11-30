@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pano.schema.json",
+  "title": "Pano (Blackboard)",
+  "description": "state/pano.json — takımın ortak durum panosu. Yalnızca Orkestratör günceller; ajanlar yalnızca 'oneriler' listesine ekleme yapar.",
+  "type": "object",
+  "required": ["proje", "faz", "gorevler", "bulgu_ozeti", "engeller", "oneriler", "sonraki_adimlar", "guncelleme"],
+  "properties": {
+    "proje": {
+      "type": "object",
+      "required": ["ad", "brif_yolu"],
+      "properties": {
+        "ad": {"type": "string"},
+        "brif_yolu": {"type": "string"},
+        "dongu_turu": {"type": "integer", "minimum": 0, "maximum": 2}
+      }
+    },
+    "faz": {"type": "string", "enum": ["F0", "F1", "F2", "F3", "F4", "F5", "TAMAM"]},
+    "kapilar": {
+      "type": "object",
+      "description": "Faz kapılarının durumu",
+      "patternProperties": {
+        "^F[0-5]$": {
+          "type": "object",
+          "properties": {
+            "durum": {"type": "string", "enum": ["acik", "gecti", "kaldi"]},
+            "not": {"type": "string"}
+          }
+        }
+      }
+    },
+    "gorevler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "ajan", "amac", "durum"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^G-F[0-5]-[0-9]{3}$"},
+          "ajan": {"type": "string"},
+          "amac": {"type": "string"},
+          "durum": {"type": "string", "enum": ["bekliyor", "calisiyor", "TAMAM", "KISMI", "BASARISIZ", "iptal"]},
+          "deneme": {"type": "integer", "minimum": 0, "maximum": 2},
+          "ciktilar": {"type": "array", "items": {"type": "string"}},
+          "bagimliliklar": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "bulgu_ozeti": {
+      "type": "object",
+      "properties": {
+        "H": {"type": "integer"}, "S": {"type": "integer"}, "D": {"type": "integer"},
+        "O": {"type": "integer"}, "K": {"type": "integer"}, "R": {"type": "integer"}
+      }
+    },
+    "engeller": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["aciklama", "etkilenen"],
+        "properties": {
+          "aciklama": {"type": "string"},
+          "etkilenen": {"type": "array", "items": {"type": "string"}},
+          "kullaniciya_bildirildi": {"type": "boolean"}
+        }
+      }
+    },
+    "oneriler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kimden", "kime", "oneri", "durum"],
+        "properties": {
+          "kimden": {"type": "string"},
+          "kime": {"type": "string"},
+          "oneri": {"type": "string"},
+          "durum": {"type": "string", "enum": ["yeni", "goreve_donustu", "reddedildi"]},
+          "gerekce": {"type": "string"}
+        }
+      }
+    },
+    "sonraki_adimlar": {"type": "array", "items": {"type": "string"}},
+    "guncelleme": {"type": "string", "format": "date-time"}
+  }
+}
