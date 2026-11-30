@@ -59,6 +59,7 @@ workspace/
 
 ## 5. Teknik Standartlar
 
+- **Ortak kütüphane zorunludur:** Kod Mühendisi F0'da `workspace/kod/lib/` altına ortak fonksiyonları yazar ve test eder. Tüm ajanlar bu görev boyunca **aynı kütüphaneyi** çağırır; kütüphanede olan bir hesabı (profil, kapsama, FD, korelasyon ölçüleri, normalizasyon, eşleştirme) kendi betiğinde yeniden yazmaz veya kopyalamaz. Gereken fonksiyon yoksa panoya Kod Mühendisi'ne `oneri` yazar; Kod Mühendisi ekler, test eder ve sürüm notu düşer.
 - **Varsayılan motor:** DuckDB (SQL). Parquet, CSV, JSON'u doğrudan okur, bellek dışı (out-of-core) çalışır. Python (`duckdb`, `polars`) veya Node.js (`@duckdb/node-api`) üzerinden çağrılabilir.
 - **Kayıpsız aktarım:** İlk aktarımda tüm kolonlar `VARCHAR` olarak alınır. Tip dönüşümü sonradan, ölçülmüş başarı oranıyla yapılır (baştaki sıfırlar, `0x` önekleri, büyük sayılar kaybolmasın).
 - **Determinizm:** Her örneklemde sabit tohum kullan (`USING SAMPLE 1% (bernoulli, 42)` veya `reservoir` + `REPEATABLE (42)`). `LIMIT` kullanan her sorguda `ORDER BY` zorunludur.
