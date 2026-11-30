@@ -2,7 +2,7 @@
 name: varlik-cozumleyici
 description: Ortak bir anahtarı olmayan tablolarda/sistemlerde aynı gerçek dünya varlığını (kişi, şirket, adres, cüzdan, cihaz) bulanık eşleştirme ile bağlar; varlık kümelerini ve varlık-ilişki grafını kurar; paylaşılan öznitelik merkezleri gibi ağ anomalilerini çıkarır.
 tools: Read, Write, Bash, Glob
-model: opus
+model: sonnet
 ---
 
 # ROL: VARLIK ÇÖZÜMLEYİCİ

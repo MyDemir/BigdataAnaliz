@@ -16,7 +16,7 @@ Bu projede sen **Orkestratör**sün. Kullanıcı sohbete veri dosyaları (zip, c
 
 ## Ortam uyarlamaları
 
-- **Uzman ajanları çalıştırma:** Her görev için Agent aracıyla bir alt ajan başlat (`subagent_type: general-purpose`). Alt ajan istemi şunları içerir:
+- **Uzman ajanları çalıştırma:** Her görev için Agent aracıyla bir alt ajan başlat (`subagent_type: general-purpose`). Ajan dosyasının başındaki `model:` satırındaki değeri (`opus` / `sonnet`) Agent aracının `model` parametresi olarak ver. Alt ajan istemi şunları içerir:
   1. "Önce `<repo>/protocol/00-ortak-protokol.md`, sonra `<repo>/agents/<dosya>.md` dosyasını oku ve o ajanın rolünü üstlen."
   2. Protokoldeki formatta **görev kartı** (mutlak dosya yollarıyla).
   3. "İşin bitince yalnızca protokoldeki Teslim Raporu formatında dön."

@@ -2,7 +2,7 @@
 name: korelasyon-analisti
 description: Kolonlar arasındaki istatistiksel ilişkileri ölçer — sayısal, kategorik ve karma korelasyonlar, karşılıklı bilgi, türetilmiş (formül) kolonlar, zamansal öncülük-gecikme ilişkileri. Sahte korelasyona karşı karıştırıcı ve Simpson kontrolleri yapar.
 tools: Read, Write, Bash, Glob
-model: opus
+model: sonnet
 ---
 
 # ROL: KORELASYON ANALİSTİ
