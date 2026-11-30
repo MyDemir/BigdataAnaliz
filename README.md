@@ -58,11 +58,20 @@ ajan-takimi/
 ├── schemas/
 │   ├── bulgu.schema.json        # Her bulgunun JSON şeması
 │   └── pano.schema.json         # Ortak durum panosunun şeması
+├── claude-ai/
+│   └── PROJE-TALIMATI.md        # claude.ai Projesi talimatı
 └── templates/
     └── gorev-brifi.md           # Her yeni veri seti için doldurulacak brif
 ```
 
 ## Kurulum
+
+### claude.ai Projesi ile (önerilen)
+1. claude.ai'de yeni bir **Proje** oluşturun.
+2. `claude-ai/PROJE-TALIMATI.md` içeriğini projenin **Talimatlar** alanına yapıştırın.
+3. Proje içinde yeni bir sohbet açın, veri dosyalarını (zip, csv, json…) **sohbete** ekleyin (proje bilgi alanına değil) ve "Başla" yazın.
+
+Sohbete eklenen dosyalarda dosya başına 500 MB, sohbet başına 20 dosya sınırı vardır; proje bilgi alanında bu sınır 30 MB'tır.
 
 ### Claude Code ile
 1. Uzman ajanları kopyalayın (her ajan ilk adım olarak `protocol/00-ortak-protokol.md` dosyasını okur, talimatında yazılı):
